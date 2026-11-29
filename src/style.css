@@ -1,0 +1,312 @@
+:root {
+  --bg: #12161c;
+  --panel: #1b222c;
+  --line: #2c3644;
+  --text: #e7edf5;
+  --muted: #93a2b5;
+  --accent: #5b8def;
+  --ok: #4cc38a;
+  --bad: #ef6b6b;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 50% -10%, #1e2a3a, var(--bg));
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.top {
+  padding: 22px 20px 0;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 20px 40px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 340px;
+  gap: 22px;
+  align-items: start;
+}
+
+.board-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 1 / 1;
+}
+
+.cg-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* chessground draws the boards in a floating container, so give them a stacking layer */
+.board cg-container {
+  z-index: 1;
+}
+
+.portal-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.portal {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  object-fit: contain;
+  opacity: 0.92;
+  transition: left 0.2s ease, top 0.2s ease;
+}
+
+.portal.hole {
+  opacity: 1;
+  filter: drop-shadow(0 0 12px #a86bff) drop-shadow(0 0 22px #000) !important;
+}
+
+.banner {
+  display: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #24324a;
+  border: 1px solid #37527d;
+  font-size: 14px;
+}
+
+.banner.show {
+  display: block;
+}
+
+
+.status {
+  min-height: 22px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.status.win {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.group h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: var(--text);
+  background: #232d3a;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #3d4c60;
+}
+
+.seg button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #08111e;
+  font-weight: 600;
+}
+
+button.primary {
+  width: 100%;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #08111e;
+  font-weight: 600;
+}
+
+.ai-level {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.ai-level[hidden],
+.friend[hidden],
+.share[hidden] {
+  display: none;
+}
+
+.ai-level label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.friend {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.join-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.join-row,
+.share {
+  display: flex;
+  gap: 6px;
+}
+
+.join-row input,
+.share input {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+}
+
+.net-status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 18px;
+}
+
+.net-status.ok {
+  color: var(--ok);
+}
+
+.net-status.bad {
+  color: var(--bad);
+}
+
+.moves {
+  margin: 0 0 10px;
+  padding-left: 26px;
+  max-height: 220px;
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+  columns: 2;
+  column-gap: 16px;
+}
+
+.moves li {
+  font-size: 14px;
+}
+
+.moves li.empty {
+  list-style: none;
+  color: var(--muted);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.rules summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rules ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  color: #c6d2e1;
+}
+
+.rules li {
+  margin-bottom: 6px;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 16px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.promo-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    max-width: none;
+  }
+}

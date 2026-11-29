@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal Chess</title>
+    <meta
+      name="description"
+      content="Portal Chess: chess with a linked portal on each side. Play hot-seat, against a basic engine, or with a friend by link."
+    />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Portal <span>Chess</span></h1>
+      <p class="tagline">Chess with one linked portal per side.</p>
+    </header>
+
+    <main class="layout">
+      <section class="board-area">
+        <div class="banner" id="banner" role="status" aria-live="polite"></div>
+        <div class="board" id="board"></div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="group">
+          <h2>Mode</h2>
+          <div class="seg">
+            <button type="button" data-mode="hotseat" class="on">Two players</button>
+            <button type="button" data-mode="ai">vs engine</button>
+            <button type="button" data-mode="friend">Friend link</button>
+          </div>
+          <div class="ai-level" id="ai-level" hidden>
+            <label for="depth">Engine strength</label>
+            <select id="depth">
+              <option value="1">Quick</option>
+              <option value="2" selected>Normal</option>
+              <option value="3">Slow, stronger</option>
+            </select>
+          </div>
+          <div class="friend" id="friend" hidden>
+            <button type="button" class="primary" id="create-room">Create room link</button>
+            <label class="join-label" for="join-code">or join a room code</label>
+            <div class="join-row">
+              <input id="join-code" type="text" maxlength="6" placeholder="abc234" autocomplete="off" />
+              <button type="button" id="join-room">Join</button>
+            </div>
+            <div class="share" id="share" hidden>
+              <input id="share-link" type="text" readonly />
+              <button type="button" id="copy-link">Copy</button>
+            </div>
+            <p class="net-status" id="net-status"></p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2>Moves</h2>
+          <ol class="moves" id="moves"></ol>
+          <div class="keys">
+            <button type="button" id="undo">Undo</button>
+            <button type="button" id="flip">Flip</button>
+            <button type="button" id="new">New game</button>
+          </div>
+        </div>
+
+        <details class="group rules">
+          <summary>How portals work</summary>
+          <ol>
+            <li>Before moving, each player places their portal on the fourth row of their own side.</li>
+            <li>One turn: move a piece or move your own portal, never both.</li>
+            <li>A portal may move to any square without a portal. If that square holds a piece, the piece comes out of the other portal. The piece does not travel with the portal.</li>
+            <li>A piece that enters a portal leaves the other portal in the same direction, so a ray continues straight through.</li>
+            <li>A portal is blocked while a piece stands on the other portal.</li>
+            <li>Checks and sliding attacks pass through portals. A knight ignores them.</li>
+            <li>A pawn promotes if the portal puts it on the last rank.</li>
+            <li>Moving your portal onto the other portal makes a black hole: every piece on and around it is destroyed, and both portals lock.</li>
+            <li>Win by checkmate, or by destroying the enemy king with a black hole.</li>
+          </ol>
+        </details>
+      </aside>
+    </main>
+
+    <dialog id="promo">
+      <form method="dialog">
+        <p>Promote to</p>
+        <div class="promo-row">
+          <button value="q">♕ Queen</button>
+          <button value="r">♖ Rook</button>
+          <button value="b">♗ Bishop</button>
+          <button value="n">♘ Knight</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
